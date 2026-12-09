@@ -29,10 +29,7 @@ were retained as categorical values.
 
 ## Evaluation Data
 
-The evaluation used the 6,513 held-out records from the same dataset. The
-training encoder and label binarizer were reused for evaluation. The model was
-evaluated on the full test set and on each education category present in that
-set. The per-category record counts and scores are in `slice_output.txt`.
+The model was evaluated on 6,513 held-out records from the Census dataset using the encoder and label binarizer fitted on the training set. Precision, recall, and F1 were calculated for the full test set and for each distinct value of all eight categorical features present in that set. The record count and scores for each slice are reported in slice_output.txt.
 
 ## Metrics
 

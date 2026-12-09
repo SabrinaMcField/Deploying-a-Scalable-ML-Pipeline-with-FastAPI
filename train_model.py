@@ -68,27 +68,27 @@ def main():
     precision, recall, f1 = compute_model_metrics(y_test, preds)
     print(f"Precision: {precision:.4f} | Recall: {recall:.4f} | F1: {f1:.4f}")
 
-    slice_column = "education"
     slice_path = project_path / "slice_output.txt"
 
     with slice_path.open("w", encoding="utf-8") as report:
-        for slice_value in sorted(test[slice_column].unique()):
-            count = test[slice_column].eq(slice_value).sum()
-            precision, recall, f1 = performance_on_categorical_slice(
-                data=test,
-                column_name=slice_column,
-                slice_value=slice_value,
-                categorical_features=cat_features,
-                label="salary",
-                encoder=encoder,
-                lb=lb,
-                model=model,
-            )
-            print(f"{slice_column}: {slice_value}, Count: {count:,}", file=report)
-            print(
-                f"Precision: {precision:.4f} | Recall: {recall:.4f} | F1: {f1:.4f}",
-                file=report,
-            )
+        for column in cat_features:
+            for value in sorted(test[column].unique()):
+                count = test[column].eq(value).sum()
+                precision, recall, f1 = performance_on_categorical_slice(
+                    data=test,
+                    column_name=column,
+                    slice_value=value,
+                    categorical_features=cat_features,
+                    label="salary",
+                    encoder=encoder,
+                    lb=lb,
+                    model=model,
+                )
+                print(f"{column}: {value}, Count: {count:,}", file=report)
+                print(
+                    f"Precision: {precision:.4f} | Recall: {recall:.4f} | F1: {f1:.4f}",
+                    file=report,
+                )
 
 
 if __name__ == "__main__":
