@@ -1,38 +1,38 @@
-import json
-
 import requests
 
-# TODO: send a GET using the URL http://127.0.0.1:8000
-r = None # Your code here
 
-# TODO: print the status code
-# print()
-# TODO: print the welcome message
-# print()
+BASE_URL = "http://127.0.0.1:8000"
 
 
+def main():
+    """Test the greeting and inference endpoints on the local API."""
+    response = requests.get(f"{BASE_URL}/", timeout=10)
+    print(f"GET / status code: {response.status_code}")
+    response.raise_for_status()
+    print(f"Welcome message: {response.json()['message']}")
 
-data = {
-    "age": 37,
-    "workclass": "Private",
-    "fnlgt": 178356,
-    "education": "HS-grad",
-    "education-num": 10,
-    "marital-status": "Married-civ-spouse",
-    "occupation": "Prof-specialty",
-    "relationship": "Husband",
-    "race": "White",
-    "sex": "Male",
-    "capital-gain": 0,
-    "capital-loss": 0,
-    "hours-per-week": 40,
-    "native-country": "United-States",
-}
+    data = {
+        "age": 37,
+        "workclass": "Private",
+        "fnlgt": 178356,
+        "education": "HS-grad",
+        "education-num": 10,
+        "marital-status": "Married-civ-spouse",
+        "occupation": "Prof-specialty",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital-gain": 0,
+        "capital-loss": 0,
+        "hours-per-week": 40,
+        "native-country": "United-States",
+    }
 
-# TODO: send a POST using the data above
-r = None # Your code here
+    response = requests.post(f"{BASE_URL}/data/", json=data, timeout=10)
+    print(f"POST /data/ status code: {response.status_code}")
+    response.raise_for_status()
+    print(f"Salary prediction: {response.json()['result']}")
 
-# TODO: print the status code
-# print()
-# TODO: print the result
-# print()
+
+if __name__ == "__main__":
+    main()

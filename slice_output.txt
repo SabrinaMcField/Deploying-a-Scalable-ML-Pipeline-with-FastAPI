@@ -1,0 +1,32 @@
+education: 10th, Count: 204
+Precision: 1.0000 | Recall: 0.1333 | F1: 0.2353
+education: 11th, Count: 244
+Precision: 1.0000 | Recall: 0.2727 | F1: 0.4286
+education: 12th, Count: 79
+Precision: 0.3333 | Recall: 0.2500 | F1: 0.2857
+education: 1st-4th, Count: 28
+Precision: 1.0000 | Recall: 0.5000 | F1: 0.6667
+education: 5th-6th, Count: 51
+Precision: 0.0000 | Recall: 0.0000 | F1: 0.0000
+education: 7th-8th, Count: 120
+Precision: 0.0000 | Recall: 0.0000 | F1: 0.0000
+education: 9th, Count: 106
+Precision: 1.0000 | Recall: 0.1429 | F1: 0.2500
+education: Assoc-acdm, Count: 191
+Precision: 0.8049 | Recall: 0.6000 | F1: 0.6875
+education: Assoc-voc, Count: 274
+Precision: 0.8136 | Recall: 0.5647 | F1: 0.6667
+education: Bachelors, Count: 1,096
+Precision: 0.7483 | Recall: 0.7757 | F1: 0.7618
+education: Doctorate, Count: 84
+Precision: 0.8769 | Recall: 0.9048 | F1: 0.8906
+education: HS-grad, Count: 2,120
+Precision: 0.5907 | Recall: 0.4130 | F1: 0.4861
+education: Masters, Count: 318
+Precision: 0.8389 | Recall: 0.8297 | F1: 0.8343
+education: Preschool, Count: 9
+Precision: 0.0000 | Recall: 0.0000 | F1: 0.0000
+education: Prof-school, Count: 114
+Precision: 0.8211 | Recall: 0.9398 | F1: 0.8764
+education: Some-college, Count: 1,475
+Precision: 0.6636 | Recall: 0.5214 | F1: 0.5840
